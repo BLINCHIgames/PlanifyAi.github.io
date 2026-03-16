@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile and settings",
+      "type": "object",
+      "properties": {
+        "userContext": { "type": "string" },
+        "streaks": {
+          "type": "object",
+          "properties": {
+            "current": { "type": "number" },
+            "longest": { "type": "number" },
+            "lastActiveDate": { "type": "string" }
+          }
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": { "type": "string" },
+              "completedTasks": { "type": "number" },
+              "totalTasks": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "AppEvent": {
+      "title": "AppEvent",
+      "description": "An event or deadline",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "type": { "type": "string" },
+        "confidence": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "dependencies": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["title", "date", "type", "createdAt"]
+    },
+    "Goal": {
+      "title": "Goal",
+      "description": "A goal to track progress against",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "deadline": { "type": "string" },
+        "target": { "type": "number" },
+        "current": { "type": "number" },
+        "unit": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "dependencies": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["title", "deadline", "target", "current", "unit", "createdAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A daily task",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "duration": { "type": "number" },
+        "type": { "type": "string" },
+        "eventId": { "type": "string" },
+        "goalId": { "type": "string" },
+        "goalAmount": { "type": "number" },
+        "color": { "type": "string" },
+        "startTime": { "type": "string" },
+        "alerted": { "type": "boolean" },
+        "dependencies": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["title", "date", "completed"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile data"
+    },
+    "/users/{userId}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/AppEvent" },
+      "description": "User events"
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/Goal" },
+      "description": "User goals"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "User tasks"
+    }
+  }
+}
